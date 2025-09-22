@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "noEmit": true,
+
+        "target": "ESNext",
+        "module": "NodeNext",
+        "moduleResolution": "nodenext",
+        "lib": ["ES2020"],
+
+        // Stricter Typechecking Options
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+
+        // Recommended Options
+        "strict": true,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+
+        // Run node tests with TS files
+        "allowImportingTsExtensions": true,
+    }
+}
