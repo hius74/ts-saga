@@ -55,8 +55,7 @@ function pipe3<Input, Output1, Output2, Output3>(msg: Input,
 const message = {
     text: 'hello world',
 };
-
-const result: Message = pipe3(message, sanitizeText, detectLanguage, calculateMetadata);
+const result: Message & {newField?: string} = pipe3(message, sanitizeText, detectLanguage, calculateMetadata);
 console.log(JSON.stringify(result, null, 2));
 
 /* Output
@@ -85,5 +84,5 @@ function sanitizeAndUpdateText({text}: {text: string}){
 }
 //pipe3(message, sanitizeAndUpdateText, detectLanguage, calculateMetadata);
 
-// Full message complete
-//const resultWithAdditional: Message & {newField: 'xxx'} = pipe3(message, sanitizeAndUpdateText, detectLanguage, calculateMetadata);
+// Full message complete with mandatory fields
+//const resultWithAdditional: Message & {newField: string} = pipe3(message, sanitizeText, detectLanguage, calculateMetadata);
