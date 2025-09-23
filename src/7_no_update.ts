@@ -38,10 +38,9 @@ function calculateMetadata({detectedLanguage, text}: Pick<Message, 'detectedLang
 }
 
 // Step function type
-// Mark argument of step function as readonly
-type Step<Input, Output> = (msg: Readonly<Input>) => Output;
+type Step<Input, Output> = (msg: Input) => Output;
 
-// FP-TS likes to use a pipeline
+// Step function output must exclude of input
 function pipe3<Input, Output1, Output2, Output3>(msg: Input,
                                                  s1: Step<Input, Exclude<Output1, Input>>,
                                                  s2: Step<Input & Output1, Exclude<Output2, Input & Output1>>,

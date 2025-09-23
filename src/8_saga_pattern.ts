@@ -55,10 +55,10 @@ function step3({step1, step2}: Pick<Message, 'step1' |'step2'>): Pick<Message, '
 }
 
 // Step Forward function type
-type Step<Input, Output> = (msg: Readonly<Input>) => Output;
+type Step<Input, Output> = (msg: Input) => Output;
 
 // Step Backward function type
-type StepReverse<Input> = (msg: Readonly<Input>, err: Readonly<StepError>) => void;
+type StepReverse<Input> = (msg: Input, err: Readonly<StepError>) => void;
 
 function pipe3<Input, Output1, Output2, Output3>(msg: Input,
                                         s1: Step<Input, Exclude<Output1, Input>>,

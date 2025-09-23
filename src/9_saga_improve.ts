@@ -1,6 +1,7 @@
 /**
  * Saga pattern: support rollback if some steps failed.
  */
+import ReadOnlyDict = NodeJS.ReadOnlyDict;
 
 type Message = {
     // Initial data when start process messages
@@ -55,35 +56,12 @@ function step3({step1, step2}: Pick<Message, 'step1' |'step2'>): Pick<Message, '
 }
 
 // Step Forward function type
-type StepForward<Input, Output> = (msg: Readonly<Input>) => Output;
-type StepReverse<Input, Exception> = (msg: Readonly<Input>, e: Readonly<Exception>) => void;
+type StepForward<Input, Output> = (msg: Input) => Output;
+type StepReverse<Input, Exception> = (msg: Input, e: Readonly<Exception>) => void;
 type Step<Input, Output, Exception extends StepError> = {
     step: StepForward<Input, Output>,
     reverse?: StepReverse<Input & Output, Exception>,
 };
-
-function pipe1<Input, Output1>(msg: Input, s1: StepForward<Input, Exclude<Output1, Input>>): Input & Output1 {
-    return {
-        ...msg,
-        ...s1(msg),
-    }
-}
-
-function pipe2<Input, Output1, Output2>(msg: Input,
-                                        s1: Step<Input, Exclude<Output1, Input>, StepError>,
-                                        s2: StepForward<Input & Output1, Exclude<Output2, Input & Output1>>):
-         Input & Output1 & Output2 {
-    const r1 = { ...msg, ...s1.step(msg) };
-    try {
-        return { ...r1, ...s2(r1) };
-    } catch (e) {
-        if (s1.reverse) {
-            const exc: StepError = e instanceof StepError ? e : new StepError((e as Error).message);
-            s1.reverse(r1, exc);
-        }
-        throw e;
-    }
-}
 
 function pipe3<Input, Output1, Output2, Output3>(msg: Input,
                                         s1: Step<Input, Exclude<Output1, Input>, StepError>,
